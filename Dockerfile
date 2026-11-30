@@ -16,4 +16,4 @@ COPY . .
 COPY --from=ui /ui/node_modules/@hexlet/project-devops-deploy-crud-frontend/dist/ ./public
 
 ENV PATH="/app/.venv/bin:$PATH"
-CMD exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}
+CMD exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
