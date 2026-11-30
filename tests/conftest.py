@@ -12,7 +12,8 @@ os.environ["BASE_URL"] = "http://testserver"
 
 @pytest.fixture
 def client():
-    from main import app, engine
+    from app.db import engine
+    from app.main import app
 
     with TestClient(app) as test_client:
         yield test_client
